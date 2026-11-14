@@ -1,3 +1,5 @@
+> **Historical document - superseded for the current runtime.** Claims below describe the earlier implementation and are not current verification evidence. See [current status](docs/IMPLEMENTATION_STATUS.md), [rules](docs/RULES.md), and [README](README.md).
+
 # Scorecard Feature Documentation
 
 **Feature Added:** November 3, 2025

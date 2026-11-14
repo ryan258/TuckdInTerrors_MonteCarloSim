@@ -1,3 +1,5 @@
+> **Historical document - superseded for the current runtime.** Claims below describe the earlier implementation and are not current verification evidence. See [current status](docs/IMPLEMENTATION_STATUS.md), [rules](docs/RULES.md), and [README](README.md).
+
 # Code Review: Tuck'd-In Terrors Monte Carlo Simulator
 
 **Review Date:** 2025-11-03 (Updated)
