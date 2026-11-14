@@ -1,0 +1,4 @@
+#!/bin/sh
+# One local command; all arguments pass through to the guided game launcher.
+cd "$(dirname "$0")" || exit 1
+exec python3 main.py play "$@"

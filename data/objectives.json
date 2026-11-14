@@ -10,7 +10,7 @@
         "toys_needed": 3,
         "spirits_needed": 3
       },
-      "description": "Play 4 different Toys and create 4 Spirits."
+      "description": "Play 3 different Toys and create 3 Spirits."
     },
     "alternative_win_condition": {
       "component_type": "GENERATE_X_MANA_FROM_CARD_EFFECTS",
@@ -55,7 +55,7 @@
         "start_cards_in_hand": ["TCTOY001"],
         "first_turn_mana_override": 1,
         "player_notes": [
-          "Place 4 counters near your play area to track Toys played and 4 counters to track Spirits created.",
+          "Track 3 different Toys played and 3 Spirits created.",
           "Advanced mechanics are not yet available in this memory fragment."
         ],
         "start_with_first_memory_in_play": true
@@ -79,7 +79,7 @@
     "primary_win_condition": {
       "component_type": "CAST_SPELL_WITH_STORM_COUNT",
       "params": {
-        "spell_card_id_or_name": "TCSPL_FLUFFSTORM_PLACEHOLDER",
+        "spell_card_id_or_name": "TCSPL003",
         "min_storm_count": 5,
         "min_spirits_to_create_by_spell": 6
       },
@@ -128,7 +128,7 @@
       "params": {
         "start_cards_in_play": ["TCTOY002"],
         "conditional_deck_search": {
-          "card_id_or_name_to_search": "TCSPL_FLUFFSTORM_PLACEHOLDER",
+          "card_id_or_name_to_search": "TCSPL003",
           "condition_before_turn": 3
         },
         "player_notes": [
@@ -141,8 +141,8 @@
     },
     "nightfall_turn": 6,
     "card_rotation": {
-      "banned_card_ids": ["TCRIT001", "TCSPL_LAST_THREAD_PLACEHOLDER"],
-      "featured_card_ids": ["TCSPL_FLUFFSTORM_PLACEHOLDER", "TCTOY002"]
+      "banned_card_ids": ["TCRIT001", "TCSPL007"],
+      "featured_card_ids": ["TCSPL003", "TCTOY002"]
     },
     "special_rules_text": [
       "LIMIT/TWIST: Hand size limit: 4 (the whispers crowd your thoughts, leaving little room for clarity)"
@@ -162,10 +162,8 @@
     },
     "alternative_win_condition": {
       "component_type": "CONTROL_X_DIFFERENT_SPIRIT_GENERATING_CARDS_IN_PLAY",
-      "params": {
-        "cards_needed": 3
-      },
-      "description": "Have 3+ different cards that generate Spirits in play at the same time."
+      "params": { "cards_needed": 4, "not_before_round": 4, "end_step_only": true },
+      "description": "At the end of your turn in night round 4 or later, control 4 Spirit-generator slots; First Memory counts twice."
     },
     "first_memory_setup": {
       "component_type": "REVEAL_UNTIL_TOY_PLACE_IN_PLAY",
@@ -224,7 +222,7 @@
       "params": {
         "start_cards_in_play": ["TCTOY002"],
         "start_tokens": { "SPIRIT": 1 },
-        "start_cards_in_hand": ["TCTOY_BELOVED_FRIEND_PLACEHOLDER"],
+        "start_cards_in_hand": ["TCTOY010"],
         "player_notes": [
           "Place 7 Spirit tokens in a row as your goal tracker.",
           "The Flashback ability unlocked in the previous memory is available.",
@@ -235,8 +233,8 @@
     },
     "nightfall_turn": 7,
     "card_rotation": {
-      "banned_card_ids": ["TCTOY001", "TCRIT_DREAMCATCHER_PLACEHOLDER"],
-      "featured_card_ids": ["TCTOY002", "TCTOY_BELOVED_FRIEND_PLACEHOLDER"]
+      "banned_card_ids": ["TCTOY001", "TCRIT006"],
+      "featured_card_ids": ["TCTOY002", "TCTOY010"]
     },
     "special_rules_text": [
       "LIMIT/TWIST: You may not activate effects that require you to sacrifice a Spirit token (except when forced by Nightmare Creep). (Sacrificing Toys that generate Spirits is still allowed). Their song must grow to completion.",
@@ -247,24 +245,26 @@
     "objective_id": "OBJ04_LOOP_TOO_MUCH",
     "title": "The Loop That Loved Too Much",
     "difficulty": "MODERATE",
-    "flavor_text": "Some love through repetition, others through variety—but all obsession leaves marks on the soul.",
+    "flavor_text": "Some love through repetition, others through variety\u2014but all obsession leaves marks on the soul.",
     "primary_win_condition": {
-      "component_type": "LOOP_TOY_X_TIMES_IN_TURN",
+      "component_type": "LOOP_TOY_X_TIMES_GAME",
       "params": {
-        "toy_loops_needed": 5,
+        "toy_loops_needed": 3,
         "memory_token_per_loop_after_second": true
       },
-      "description": "Loop one Toy 5+ times in a single turn. Each time after the second loop, you must Remember (create a Memory Token)."
+      "description": "Return the same physical Toy to play after it leaves play 3 times over the game. Its first entrance does not count. Each return after its second creates a Memory Token."
     },
     "alternative_win_condition": {
       "component_type": "RETURN_X_DIFFERENT_TOYS_FROM_DISCARD_TO_HAND_GAME",
-      "params": { "toys_needed": 6 },
-      "description": "Return 6 different Toys from your discard to your hand during the game."
+      "params": {
+        "toys_needed": 3
+      },
+      "description": "Return 3 different Toy designs from your discard to your hand during the game. Repeating a design does not add another count."
     },
     "first_memory_setup": {
-      "component_type": "SEARCH_DECK_FOR_TOY_PLACE_IN_DISCARD",
+      "component_type": "CHOOSE_TOY_FROM_OPENING_HAND_PLACE_IN_DISCARD",
       "params": {},
-      "description": "Before the game begins, search your deck for any Toy card to be your First Memory. Mark it with the First Memory marker and place it in your discard pile. Shuffle your deck afterward."
+      "description": "Draw five cards. If none is a Toy, reveal cards until the first Toy, add that Toy to your hand, and keep the original five cards. Choose a Toy from your visible hand as First Memory and place it in discard. Shuffle the remaining deck and refill your hand to five. The starting Memory Loop then returns First Memory to hand."
     },
     "first_memory_ongoing_effects": [
       {
@@ -301,38 +301,52 @@
             "actions": [
               {
                 "action_type": "SACRIFICE_SPIRIT",
-                "params": { "amount": 1, "player_choice_allowed": false }
+                "params": {
+                  "amount": 1,
+                  "player_choice_allowed": false
+                }
               },
               {
                 "action_type": "DISCARD_CARDS_RANDOM_FROM_HAND",
-                "params": { "amount": 1, "player_choice_allowed": false }
+                "params": {
+                  "amount": 1,
+                  "player_choice_allowed": false
+                }
               }
             ]
           }
         },
-        "description": "On turn 5 and beyond, you must do both. The choir's hunger grows more insistent with each passing hour."
+        "description": "On round 5 and beyond, sacrifice a Spirit and discard a random hand card. The loop tightens even when you find a way back."
       }
     ],
     "setup_instructions": {
       "component_type": "CUSTOM_GAME_SETUP",
       "params": {
-        "start_cards_in_play": ["TCRIT001"],
-        "start_cards_in_hand": ["TCTOY_DIRGE_BEAR_PLACEHOLDER"],
+        "start_cards_in_play": [
+          "TCRIT004"
+        ],
+        "start_cards_in_hand": [],
         "player_notes": [
-          "Place 5 counters on a card representing your loop count goal.",
-          "Place 6 counters in a row to track different Toys returned from your discard.",
-          "Both Flashback and Evolving First Memory abilities are available in this memory fragment."
+          "Keep three return counters for each physical Toy you loop; initial entrance does not count.",
+          "Track three different Toy designs returned from discard to hand. First Memory's setup return through Memory Loop supplies one design.",
+          "Choose First Memory from the visible opening hand. If no Toy was dealt, keep that hand and find the first Toy from the deck.",
+          "After choosing and refilling to five, Memory Loop returns First Memory to hand: the normal opening is six cards and one Memory.",
+          "Flashback and Evolving First Memory are available. Nightfall is round six; Creep starts in round four."
         ]
       },
-      "description": "Start with Recurring Cuddles That Leave Bruises in play. Dirge Bear Who Hums At Midnight starts in your hand."
+      "description": "Start with Memory Loop of Scratched Records in play. Choose First Memory from your visible opening hand. No other card is guaranteed."
     },
-    "nightfall_turn": 5,
+    "nightfall_turn": 6,
     "card_rotation": {
       "banned_card_ids": [
-        "TCSPL_FLUFFSTORM_PLACEHOLDER",
-        "TCTOY_WHISPERING_DOLL_PLACEHOLDER"
+        "TCSPL003",
+        "TCTOY011"
       ],
-      "featured_card_ids": ["TCRIT001", "TCTOY_DIRGE_BEAR_PLACEHOLDER"]
+      "featured_card_ids": [
+        "TCRIT004",
+        "TCRIT001",
+        "TCTOY009"
+      ]
     },
     "special_rules_text": [
       "LIMIT/TWIST: May only draw 1 card per turn. Your mind can only hold so much when caught in a loop."
@@ -381,7 +395,7 @@
       "component_type": "CUSTOM_GAME_SETUP",
       "params": {
         "initial_discard_pile_toys_random": 3,
-        "start_cards_in_hand": ["TCTOY_PLUSHCALLER_PLACEHOLDER"],
+        "start_cards_in_hand": ["TCTOY003"],
         "start_tokens": { "MEMORY": 1 },
         "player_notes": [
           "Place 3 counters beside your First Memory to track its reanimations.",
@@ -396,10 +410,10 @@
     "nightfall_turn": 8,
     "card_rotation": {
       "banned_card_ids": [
-        "TCSPL_MEMORYS_LAST_ECHO_PLACEHOLDER",
-        "TCSPL_LAUGHTER_AMBER_PLACEHOLDER"
+        "TCSPL005",
+        "TCSPL009"
       ],
-      "featured_card_ids": ["TCTOY_PLUSHCALLER_PLACEHOLDER"]
+      "featured_card_ids": ["TCTOY003"]
     },
     "special_rules_text": [
       "LIMIT/TWIST: Each reanimation reduces your max hand size by 1. The memories crowd your mind, leaving less room for new thoughts."
@@ -475,11 +489,11 @@
     "setup_instructions": {
       "component_type": "CUSTOM_GAME_SETUP",
       "params": {
-        "start_cards_in_hand": ["TCSPL_NIGHTLIGHT_GLIMMER_PLACEHOLDER"],
+        "start_cards_in_hand": ["TCSPL006"],
         "mana_gain_modifier_per_turn": 1,
         "initial_mana_base_override": 2,
         "conditional_deck_search": {
-          "card_id_or_name_to_search": "TCSPL_LAUGHTER_AMBER_PLACEHOLDER",
+          "card_id_or_name_to_search": "TCSPL009",
           "condition_on_turn": 1
         },
         "player_notes": [
@@ -492,10 +506,10 @@
     },
     "nightfall_turn": 6,
     "card_rotation": {
-      "banned_card_ids": ["TCRIT001", "TCRIT_MEMORY_LOOP_PLACEHOLDER"],
+      "banned_card_ids": ["TCRIT001", "TCRIT004"],
       "featured_card_ids": [
-        "TCSPL_NIGHTLIGHT_GLIMMER_PLACEHOLDER",
-        "TCSPL_LAUGHTER_AMBER_PLACEHOLDER"
+        "TCSPL006",
+        "TCSPL009"
       ]
     },
     "special_rules_text": [
@@ -509,18 +523,26 @@
     "flavor_text": "Some embrace the void, others feed it—but all must face what remains when everything else is gone.",
     "primary_win_condition": {
       "component_type": "EMPTY_DECK_WITH_CARDS_IN_PLAY",
-      "params": { "min_toys_in_play": 3, "min_rituals_in_play": 2 },
+      "params": {
+        "min_toys_in_play": 3,
+        "min_rituals_in_play": 2
+      },
       "description": "Empty your deck with 3+ Toys and 2+ Rituals in play."
     },
     "alternative_win_condition": {
       "component_type": "SACRIFICE_X_TOYS_GAME",
-      "params": { "toys_needed": 8 },
+      "params": {
+        "toys_needed": 8
+      },
       "description": "Sacrifice 8+ Toys over the course of the game."
     },
     "first_memory_setup": {
-      "component_type": "SEARCH_DECK_FOR_TOY_TO_HAND",
-      "params": {},
-      "description": "At the beginning of the game, search your deck for any Toy card to be your First Memory. Mark it with the First Memory marker and place it in your hand. Shuffle your deck afterward."
+      "component_type": "CHOOSE_TOY_FROM_TOP_X_DECK_TO_HAND",
+      "params": {
+        "cards_to_view": 3,
+        "shuffle_after_choice": true
+      },
+      "description": "Reveal the top three cards. Choose a Toy from that visible group as First Memory and put it in your hand. If the group has no Toy, put it on the bottom and reveal the next group. Shuffle after choosing."
     },
     "first_memory_ongoing_effects": [
       {
@@ -535,7 +557,12 @@
           "effect_to_apply": {
             "trigger_implicit": "ON_NIGHTMARE_CREEP_RESOLUTION_FOR_TURN",
             "actions": [
-              { "action_type": "MILL_DECK", "params": { "amount": 1 } }
+              {
+                "action_type": "MILL_DECK",
+                "params": {
+                  "amount": 1
+                }
+              }
             ]
           }
         },
@@ -548,70 +575,94 @@
           "effect_to_apply": {
             "trigger_implicit": "ON_NIGHTMARE_CREEP_RESOLUTION_FOR_TURN",
             "actions": [
-              { "action_type": "MILL_DECK", "params": { "amount": 2 } }
+              {
+                "action_type": "MILL_DECK",
+                "params": {
+                  "amount": 2
+                }
+              },
+              {
+                "action_type": "EXILE_TOY_FROM_PLAY_PLAYER_CHOICE",
+                "params": {}
+              }
             ]
           }
         },
-        "description": "After turn 5, mill the top 2 cards instead. Your memories dissolve at the edges first, then work inward to what matters most."
+        "description": "After effective round 5, mill the top 2 cards and choose a Toy you control to exile. Exiling it does not count as a sacrifice."
       }
     ],
     "setup_instructions": {
       "component_type": "CUSTOM_GAME_SETUP",
       "params": {
         "exile_random_cards_from_deck_facedown_on_setup": 3,
-        "search_deck_to_hand_on_setup": ["TCRIT_MEMORY_LOOP_PLACEHOLDER"],
+        "search_deck_to_hand_on_setup": [
+          "TCRIT004"
+        ],
         "conditional_deck_search": {
-          "card_id_or_name_to_search": "TCTOY_DIRGE_BEAR_PLACEHOLDER",
+          "card_id_or_name_to_search": "TCTOY005",
           "condition_on_turn": 1
         },
         "player_notes": [
           "Keep a sacrifice counter with 8 spaces to track your progress toward the alternative win.",
           "Shuffle your deck after all searches are complete.",
-          "The borders between memories have thinned—Flashback and Evolving First Memory abilities now cost 1 less Memory Token to activate in this scenario."
-        ]
+          "The borders between memories have thinned—Flashback and Evolving First Memory abilities now cost 1 less Memory Token to activate in this scenario.",
+          "When your deck first becomes empty, finish by the end of that night round plus three. Refilling your deck does not reset the deadline. Earned extra turns finish before the final round ends.",
+          "LAST STITCH: After unravelling begins, once per night, spend 2 Memory to return one Toy or Ritual from your discard to your hand. This does not play it or count as reanimation."
+        ],
+        "empty_deck_final_rounds": 3,
+        "last_stitch_memory_cost": 2
       },
       "description": "Exile 3 random cards from your deck face-down. Search your deck for Memory Loop of Scratched Records, reveal it, and place it in your hand. You may search your deck for Dirge Bear Who Hums At Midnight on turn 1."
     },
     "nightfall_turn": 0,
     "card_rotation": {
       "banned_card_ids": [
-        "TCRIT_DREAMCATCHER_PLACEHOLDER",
-        "TCSPL_LAUGHTER_AMBER_PLACEHOLDER"
+        "TCRIT006",
+        "TCSPL009"
       ],
       "featured_card_ids": [
-        "TCRIT_MEMORY_LOOP_PLACEHOLDER",
-        "TCTOY_DIRGE_BEAR_PLACEHOLDER"
+        "TCRIT004",
+        "TCTOY005"
       ]
     },
     "special_rules_text": [
       "LIMIT/TWIST: Draw a card every 3 turns instead of every turn.",
-      "If your deck contains 5 or fewer cards at the start of your turn, create 2 Memory Tokens. The emptiness itself becomes a kind of memory."
+      "If your deck contains 5 or fewer cards at the start of your turn, create 2 Memory Tokens. The emptiness itself becomes a kind of memory.",
+      "UNRAVELLING: The first time your deck empties, fix a deadline at the end of the current night round plus three. If neither goal is complete then, you lose. Refilling does not restart it.",
+      "LAST STITCH: Once per night after unravelling begins, spend 2 Memory to return one Toy or Ritual from discard to hand. Pay normally or use your free Toy play to play it later."
     ]
   },
   {
     "objective_id": "OBJ08_WILD_NIGHT",
     "title": "Wild Night",
     "difficulty": "HARD",
-    "flavor_text": "When shadows speak your name, listen closely—they've been practicing for years.",
+    "flavor_text": "When shadows speak your name, listen closely\u2014they've been practicing for years.",
     "primary_win_condition": {
       "component_type": "ROLL_TOTAL_X_ON_CARD_AND_HAVE_Y_MEMORY_TOKENS",
       "params": {
-        "card_id_for_roll": "TCTOY_WHISPERING_DOLL_PLACEHOLDER",
+        "card_id_for_roll": "TCTOY011",
         "total_roll_needed": 10,
-        "memory_tokens_needed": 1,
-        "memory_tokens_spent_count": true
+        "memory_tokens_needed": 5,
+        "memory_tokens_spent_count": true,
+        "requires_first_memory": true
       },
-      "description": "Roll a total of 10+ on The Whispering Doll during the game AND have at least one Memory Token. Each Memory Token spent during the game counts toward your required total."
+      "description": "Establish your First Memory through Dreamcatcher, roll a total of 10+ on The Whispering Doll, and gather 5 Memory Tokens, counting tokens already spent."
     },
     "alternative_win_condition": {
       "component_type": "PLAY_X_CARDS_FROM_EXILE_GAME",
-      "params": { "cards_needed": 5 },
-      "description": "Successfully play 5 or more cards from the exile zone during the game."
+      "params": {
+        "cards_needed": 5,
+        "requires_first_memory": true
+      },
+      "description": "Establish your First Memory through Dreamcatcher and successfully play 5 or more cards from exile."
     },
     "first_memory_setup": {
       "component_type": "FIRST_TOY_EXILED_BY_CARD_IS_FM",
-      "params": { "exiling_card_id": "TCRIT_DREAMCATCHER_PLACEHOLDER" },
-      "description": "The first Toy card exiled by Dreamcatcher With Nightmares Trapped Inside becomes your First Memory. Mark it with the First Memory marker even while it remains in exile."
+      "params": {
+        "exiling_card_id": "TCRIT006",
+        "allow_hand_choice": true
+      },
+      "description": "The first Toy exiled by Dreamcatcher becomes your First Memory. Before that happens, when Dreamcatcher would exile from your deck, you may instead exile a Toy from your hand. Choose before seeing the deck top."
     },
     "first_memory_ongoing_effects": [
       {
@@ -670,28 +721,37 @@
       "component_type": "CUSTOM_GAME_SETUP",
       "params": {
         "start_cards_in_hand": [
-          "TCTOY_WHISPERING_DOLL_PLACEHOLDER",
-          "TCRIT_DREAMCATCHER_PLACEHOLDER"
+          "TCTOY011",
+          "TCRIT006"
         ],
         "additional_cards_to_draw_on_setup": 5,
-        "start_tokens": { "MEMORY": 2 },
+        "start_tokens": {
+          "MEMORY": 2
+        },
         "player_notes": [
-          "Place a tracking card with 10 spaces to record the total of your Whispering Doll rolls.",
-          "In this final memory fragment, both Flashback and Evolving First Memory abilities may be used twice per game rather than once, representing the profound integration of your memory processes."
+          "Track a roll total of 10 for The Whispering Doll.",
+          "Both victory routes require First Memory to have been established by Dreamcatcher exiling a Toy. The remembered Toy may later change zones.",
+          "For the primary, track 5 Memory in total: currently held tokens plus tokens already spent count; the 2 starting tokens count.",
+          "Flashback and Evolving First Memory may each be used twice per game.",
+          "You can reserve a Toy in hand for Dreamcatcher to remember; choosing that Toy gives up playing it from hand now. After First Memory is established, Dreamcatcher uses its normal deck exile."
         ]
       },
       "description": "Start with The Whispering Doll and Dreamcatcher With Nightmares Trapped Inside in your opening hand. Then draw 5 additional cards (for a starting hand of 7). Begin with 2 Memory Tokens."
     },
     "nightfall_turn": 9,
     "card_rotation": {
-      "banned_card_ids": ["TCRIT001", "TCRIT_MEMORY_LOOP_PLACEHOLDER"],
+      "banned_card_ids": [
+        "TCRIT001",
+        "TCRIT004"
+      ],
       "featured_card_ids": [
-        "TCTOY_WHISPERING_DOLL_PLACEHOLDER",
-        "TCRIT_DREAMCATCHER_PLACEHOLDER"
+        "TCTOY011",
+        "TCRIT006"
       ]
     },
     "special_rules_text": [
-      "LIMIT/TWIST : At the end of each turn, exile a random card from your hand. When you exile a card this way, you may play one card from exile without paying its mana cost."
+      "LIMIT/TWIST : At the end of each turn, exile a random card from your hand. When you exile a card this way, you may play one card from exile without paying its mana cost.",
+      "Before First Memory is established, Dreamcatcher may exile a Toy from your hand instead of its normal deck exile. Choose before seeing the deck top. If you decline or have no Toy in hand, resolve the normal deck exile."
     ]
   }
 ]

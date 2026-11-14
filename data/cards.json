@@ -1134,31 +1134,54 @@
     "card_type": "SPELL",
     "cost": 1,
     "text_flavor": "The string clings, refusing release. It remembers wholeness before ripping and darkness.",
-    "text_rules": "Draw a card. Until end of turn, whenever you sacrifice a Toy, create a Spirit token. If your First Memory is sacrificed this way, create a Memory Token instead of a Spirit.",
-    "sub_types": ["HAUNT", "MEMORY_TOKEN_INTERACT"],
+    "text_rules": "Draw a card. You may return your First Memory from your discard pile to your hand.",
+    "sub_types": [
+      "LOOP",
+      "MEMORY_TOKEN_INTERACT"
+    ],
     "effect_logic_list": [
       {
         "trigger": "ON_PLAY",
         "conditions": [],
         "actions": [
-          { "action_type": "DRAW_CARDS", "params": { "amount": 1 } },
           {
-            "action_type": "APPLY_TEMPORARY_EFFECT_PLAYER",
+            "action_type": "DRAW_CARDS",
             "params": {
-              "duration": "UNTIL_END_OF_TURN",
-              "effect_logic": {
-                "trigger": "WHEN_YOU_SACRIFICE_TOY",
-                "actions": [
-                  {
-                    "action_type": "CREATE_SPIRIT_UNLESS_FM_THEN_MEMORY_TOKEN",
-                    "params": { "card_ref": "SACRIFICED_TOY_EVENT" }
-                  }
-                ]
-              }
+              "amount": 1
             }
           }
         ],
-        "description": "Draw a card. Until end of turn, whenever you sacrifice a Toy, create a Spirit token. If your First Memory is sacrificed this way, create a Memory Token instead of a Spirit."
+        "description": "Draw a card."
+      },
+      {
+        "trigger": "ON_PLAY",
+        "conditions": [
+          {
+            "condition_type": "IS_FIRST_MEMORY_IN_DISCARD",
+            "params": {}
+          }
+        ],
+        "actions": [
+          {
+            "action_type": "PLAYER_CHOICE",
+            "params": {
+              "choice_id": "LAST_THREAD_RETURN_FIRST_MEMORY",
+              "choice_type": "YES_NO",
+              "prompt_text": "Return First Memory from discard to your hand? You can leave it in discard for a reanimation plan.",
+              "on_yes_actions": [
+                {
+                  "action_type": "RETURN_CARD_FROM_ZONE_TO_ZONE",
+                  "params": {
+                    "card_to_return_id": "FIRST_MEMORY",
+                    "from_zone": "DISCARD",
+                    "to_zone": "HAND"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "description": "You may return your First Memory from your discard pile to your hand. This is not a reanimation and does not offer a free play."
       }
     ],
     "quantity_in_deck": 1,

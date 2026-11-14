@@ -1,38 +1,31 @@
 [project]
 name = "tuck_in_terrors_sim"
-version = "0.3.1"
-description = "Monte Carlo simulator for the Tuck'd-In Terrors card game."
+version = "1.13.0"
+description = "Local, reproducible game-design workbench for Tuck'd-In Terrors."
 readme = "README.md"
-requires-python = ">=3.8"
-
-dependencies = [
-    "pydantic>=2.0",
-    "tqdm",
-    "matplotlib",
-]
+requires-python = ">=3.10"
+dependencies = []
 
 [project.optional-dependencies]
-dev = [
-    "pytest",
-    "pytest-cov",
-]
+dev = ["pytest>=8", "pytest-cov"]
+legacy = ["pydantic>=2", "tqdm", "matplotlib"]
 
 [project.scripts]
-run-sim = "main:main_cli"
+run-sim = "tuck_in_terrors_sim.cli:main_cli"
 
-# Build system configuration (using Setuptools)
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
-# Tell Setuptools where to find your package
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+tuck_in_terrors_sim = ["assets/*.html", "assets/*.css", "assets/*.js", "assets/*.png"]
+
+[tool.setuptools.data-files]
+"share/tuck-in-terrors" = ["data/cards.json", "data/objectives.json"]
+
 [tool.pytest.ini_options]
-pythonpath = [
-  "src"
-]
-testpaths = [
-    "tests",
-]
+pythonpath = ["src"]
+testpaths = ["tests_workbench"]
