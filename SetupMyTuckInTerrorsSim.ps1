@@ -1,3 +1,6 @@
+# Historical scaffold generator. It must never overwrite the working game.
+throw 'Retired scaffold generator. Run python main.py serve from the project instead.'
+
 # PowerShell Script to Stub out the Tuck'd-In Terrors Monte Carlo Simulator Project
 # Version 3: Final attempt for a clean, single, copy-pasteable block
 
