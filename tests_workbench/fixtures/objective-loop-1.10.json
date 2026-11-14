@@ -1,0 +1,110 @@
+{
+  "objective_id": "OBJ04_LOOP_TOO_MUCH",
+  "title": "The Loop That Loved Too Much",
+  "difficulty": "MODERATE",
+  "flavor_text": "Some love through repetition, others through variety\u2014but all obsession leaves marks on the soul.",
+  "primary_win_condition": {
+    "component_type": "LOOP_TOY_X_TIMES_GAME",
+    "params": {
+      "toy_loops_needed": 3,
+      "memory_token_per_loop_after_second": true
+    },
+    "description": "Return the same physical Toy to play after it leaves play 3 times over the game. Its first entrance does not count. Each return after its second creates a Memory Token."
+  },
+  "alternative_win_condition": {
+    "component_type": "RETURN_X_DIFFERENT_TOYS_FROM_DISCARD_TO_HAND_GAME",
+    "params": {
+      "toys_needed": 6
+    },
+    "description": "Return 6 different Toys from your discard to your hand during the game."
+  },
+  "first_memory_setup": {
+    "component_type": "SEARCH_DECK_FOR_TOY_PLACE_IN_DISCARD",
+    "params": {},
+    "description": "Before the game begins, search your deck for any Toy card to be your First Memory. Mark it with the First Memory marker and place it in your discard pile. Shuffle your deck afterward."
+  },
+  "first_memory_ongoing_effects": [
+    {
+      "description": "Each time your First Memory returns from discard to hand, create a Memory Token. Each return etches the memory deeper."
+    }
+  ],
+  "nightmare_creep_effect": [
+    {
+      "component_type": "NIGHTMARE_CREEP_PHASED_EFFECT",
+      "params": {
+        "effective_on_turn": 4,
+        "effect_to_apply": {
+          "trigger_implicit": "ON_NIGHTMARE_CREEP_RESOLUTION_FOR_TURN",
+          "actions": [
+            {
+              "action_type": "PLAYER_CHOICE",
+              "params": {
+                "choice_id": "NC_LOOP_TOO_MUCH_EARLY_CHOICE",
+                "choice_type": "DISCARD_CARD_OR_SACRIFICE_SPIRIT",
+                "prompt_text": "Nightmare Creep: Sacrifice a Spirit or discard a card."
+              }
+            }
+          ]
+        }
+      },
+      "description": "Each turn after 3, sacrifice a Spirit or discard a card."
+    },
+    {
+      "component_type": "NIGHTMARE_CREEP_PHASED_EFFECT",
+      "params": {
+        "effective_on_turn": 5,
+        "effect_to_apply": {
+          "trigger_implicit": "ON_NIGHTMARE_CREEP_RESOLUTION_FOR_TURN",
+          "actions": [
+            {
+              "action_type": "SACRIFICE_SPIRIT",
+              "params": {
+                "amount": 1,
+                "player_choice_allowed": false
+              }
+            },
+            {
+              "action_type": "DISCARD_CARDS_RANDOM_FROM_HAND",
+              "params": {
+                "amount": 1,
+                "player_choice_allowed": false
+              }
+            }
+          ]
+        }
+      },
+      "description": "On turn 5 and beyond, you must do both. The choir's hunger grows more insistent with each passing hour."
+    }
+  ],
+  "setup_instructions": {
+    "component_type": "CUSTOM_GAME_SETUP",
+    "params": {
+      "start_cards_in_play": [
+        "TCRIT001"
+      ],
+      "start_cards_in_hand": [
+        "TCTOY005"
+      ],
+      "player_notes": [
+        "Place 3 counters beside each Toy you loop; keep its count through zone changes and across turns.",
+        "Place 6 counters in a row to track different Toys returned from your discard.",
+        "Both Flashback and Evolving First Memory abilities are available in this memory fragment."
+      ]
+    },
+    "description": "Start with Recurring Cuddles That Leave Bruises in play. Dirge Bear Who Hums At Midnight starts in your hand."
+  },
+  "nightfall_turn": 5,
+  "card_rotation": {
+    "banned_card_ids": [
+      "TCSPL003",
+      "TCTOY011"
+    ],
+    "featured_card_ids": [
+      "TCRIT001",
+      "TCTOY005"
+    ]
+  },
+  "special_rules_text": [
+    "LIMIT/TWIST: May only draw 1 card per turn. Your mind can only hold so much when caught in a loop."
+  ]
+}
