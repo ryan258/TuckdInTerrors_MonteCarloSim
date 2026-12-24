@@ -1,6 +1,6 @@
 # Roadmap — from executable model to exceptional design tool
 
-Updated 2026-10-18. The current workbench is delivered locally; this roadmap is not a claim of finished game balance. See [implementation evidence](docs/IMPLEMENTATION_STATUS.md) and the [full review and opportunity inventory](docs/PROJECT_REVIEW_2026-10-07.md).
+Updated 2026-12-24. The current workbench is delivered locally; this roadmap is not a claim of finished game balance. See [implementation evidence](docs/IMPLEMENTATION_STATUS.md) and the [full review and opportunity inventory](docs/PROJECT_REVIEW_2026-10-07.md).
 
 ## Delivered foundation
 
@@ -69,7 +69,7 @@ Authoring, maintainability, recovery, packaging, and acceptance work in sections
 - [ ] Separate rule primitives, event handling, scenario modifiers and policies from the current compact engine. Preserve deterministic golden traces while extracting modules.
 - [ ] Draft card/rule editor with validation and textual diff before adoption; immutable release catalogs and schema migrations.
 - [ ] Print-and-play cards and scenario sheets generated from the same validated content; distinct rules, flavor and implementation notes.
-- [ ] Archive the obsolete engine/reporting/tests after migration evidence is sufficient. Update or remove historical CI that invokes them.
+- [ ] Archive the remaining obsolete engine/reporting/tests after migration evidence is sufficient (unreferenced `simulation/analysis_engine.py`, `data_logger.py`, and `visualizer.py` plus dead imports/helpers have been pruned while preserving 1.13.0 `engine.py` bytes). Update or remove historical CI that invokes them.
 - [ ] Acceptance: a new card either validates with complete executable support and examples or gives a precise author-facing error; it cannot silently no-op.
 
 ## 5. Finish the personal professional workbench

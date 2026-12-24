@@ -1,4 +1,4 @@
-# Implementation status and evidence — updated 2026-10-18
+# Implementation status and evidence — updated 2026-12-24
 
 ## Current revision
 
@@ -63,7 +63,7 @@ flowchart TD
 - `assets/`: semantic HTML, local CSS, browser rendering and sequential progress polling.
 - `tests_workbench/`: current targeted regression suite.
 
-The old `game_logic`, `game_elements`, `ai`, `simulation`, reporting modules, old browser assets and `tests/` remain as historical/reference code. They are not called by the current CLI/browser entry points. Do not import them to extend the current workbench. Their eventual archival/removal is a deliberate follow-up; mixing old result types with this runtime would recreate the original integration failures.
+The old `game_logic`, `game_elements`, `ai`, remaining `simulation` (`balance_analyzer.py`, `scorecard_generator.py`, `simulation_runner.py`), old browser assets and `tests/` remain as historical/reference code; unreferenced legacy simulation modules (`analysis_engine.py`, `data_logger.py`, `visualizer.py`) and unused imports/helpers were pruned without altering canonical `engine.py`, `play.py`, or `catalog.py` bytes (preserving the 1.13.0 `ENGINE_HASH`). They are not called by the current CLI/browser entry points. Do not import them to extend the current workbench. Their eventual archival/removal is a deliberate follow-up; mixing old result types with this runtime would recreate the original integration failures.
 
 The engine is currently one substantial module with scenario-specific branches. That keeps the initial repair inspectable but is not the final extensibility architecture. Extract primitives, event handling, objective modifiers, observations and policies after golden traces stabilize. Avoid a generic plugin framework before the current game's rules are settled.
 
@@ -111,6 +111,4 @@ Enhancement proposals now represented include a rules ledger, numerical authorin
 
 ## Git and delivery state
 
-Before the rebuild, the working tree was clean on `main`, at `21511ab14721ce94d5089294c3e913cbc0269761`, one local commit ahead of the local `origin/main` reference. That ahead commit removed old generated GitNexus/agent guidance and changed ignore-file handling; it contained no game implementation changes. No remote fetch was used to establish current remote status.
-
-This work adds the canonical runtime, browser assets, tests and documents and updates the launchers/objective references. Historical banners preserve the original body/newline conventions to avoid unnecessary diff noise. All work remains local and uncommitted; no staging, commit, push, deployment or publication was performed. The local server is for personal use on loopback, not a hosted multi-user service.
+The 1.13.0 canonical runtime, workbench regression suite, standalone export tooling, compatibility web launcher, and updated documentation are committed on `main` (`c3a7e43`..`f38fae4`). Subsequent maintenance removes unreferenced legacy simulation modules (`analysis_engine.py`, `data_logger.py`, `visualizer.py`) and unused imports/helpers across legacy modules, `web.py`, and test suites while keeping `engine.py`, `play.py`, and `catalog.py` byte-identical to 1.13.0 so existing `ENGINE_HASH` replays and exports remain valid. The local server is for personal use on loopback, not a hosted multi-user service.
