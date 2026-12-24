@@ -1,19 +1,16 @@
 # tests/game_logic/test_turn_manager.py
-import pytest
-from unittest.mock import MagicMock, patch
-from typing import Tuple, Any, List, Dict
+from unittest.mock import MagicMock
+from typing import Tuple
 
 from tuck_in_terrors_sim.game_logic.turn_manager import TurnManager, STANDARD_CARDS_TO_DRAW_PER_TURN, STANDARD_MAX_HAND_SIZE
-from tuck_in_terrors_sim.game_logic.game_state import GameState, PlayerState
+from tuck_in_terrors_sim.game_logic.game_state import GameState
 from tuck_in_terrors_sim.game_logic.effect_engine import EffectEngine
 from tuck_in_terrors_sim.game_logic.nightmare_creep import NightmareCreepModule
 from tuck_in_terrors_sim.game_logic.win_loss_checker import WinLossChecker
 from tuck_in_terrors_sim.game_logic.action_resolver import ActionResolver
 from tuck_in_terrors_sim.game_elements.enums import TurnPhase, Zone, CardType # Added CardType
-from tuck_in_terrors_sim.game_elements.card import Card, CardInstance, Toy 
-from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard 
+from tuck_in_terrors_sim.game_elements.card import CardInstance, Toy 
 from tuck_in_terrors_sim.ai.ai_player_base import AIPlayerBase 
-from tuck_in_terrors_sim.game_logic.game_setup import DEFAULT_PLAYER_ID
 
 # Assuming initialized_game_environment is defined in conftest.py
 # It returns: Tuple[GameState, ActionResolver, EffectEngine, TurnManager, NightmareCreepModule, WinLossChecker]

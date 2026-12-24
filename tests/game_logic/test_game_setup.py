@@ -1,10 +1,10 @@
 # tests/game_logic/test_game_setup.py
 import pytest
-from typing import Dict, List
+from typing import Dict
 
 from tuck_in_terrors_sim.game_logic.game_setup import initialize_new_game, DEFAULT_PLAYER_ID, INITIAL_HAND_SIZE
 from tuck_in_terrors_sim.game_logic.game_state import GameState, PlayerState
-from tuck_in_terrors_sim.game_elements.card import Card, CardInstance, Toy
+from tuck_in_terrors_sim.game_elements.card import Card
 from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard
 from tuck_in_terrors_sim.game_elements.enums import Zone, CardType
 

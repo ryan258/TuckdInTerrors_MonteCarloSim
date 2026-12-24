@@ -1,8 +1,6 @@
 """Literal role comparisons and optional recovery, using paid legal plays."""
 import copy
 import pytest
-from tuck_in_terrors_sim.catalog import Catalog
-from tuck_in_terrors_sim.engine import Game
 from tuck_in_terrors_sim.play import PlayStore
 from test_card_examples import Table,put,cast
 from test_play import state as human_state,put as human_put

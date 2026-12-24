@@ -1,26 +1,20 @@
 # tests/game_elements/test_data_loaders.py
 import pytest
-import json
-import os
-from typing import List, Dict, Any
 
-from tuck_in_terrors_sim.game_elements.card import Card, Toy, Spell, Ritual, Effect, EffectAction, Cost
-from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard, ObjectiveLogicComponent
+from tuck_in_terrors_sim.game_elements.card import Toy, Spell
 from tuck_in_terrors_sim.game_elements.enums import (
-    CardType, CardSubType, EffectTriggerType, EffectActionType,
-    EffectConditionType, ResourceType, Zone, EffectActivationCostType, PlayerChoiceType
+    CardSubType, EffectTriggerType, EffectActionType,
+    EffectConditionType, EffectActivationCostType
 )
 from tuck_in_terrors_sim.game_elements.data_loaders import (
     load_cards,
     load_objectives,
-    _parse_effect,
     _parse_effect_action,
     _parse_condition,
     _parse_cost,
     _parse_objective_logic_component_from_data,
     GameData,
-    load_all_game_data,
-    DEFAULT_CARDS_FILE, DEFAULT_OBJECTIVES_FILE
+    load_all_game_data
 )
 
 # --- Mock JSON Content ---

@@ -2,7 +2,6 @@
 import copy
 import pytest
 from tuck_in_terrors_sim.catalog import Catalog
-from tuck_in_terrors_sim.engine import Game
 from test_engine import sandbox,put
 
 

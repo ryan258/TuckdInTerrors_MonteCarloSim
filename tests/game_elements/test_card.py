@@ -1,6 +1,6 @@
 # tests/game_elements/test_card.py
 import pytest
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any
 
 from tuck_in_terrors_sim.game_elements.card import (
     Card, Toy, Spell, Ritual, Effect, EffectAction, Cost, CardInstance

@@ -2,7 +2,6 @@ import copy
 from types import SimpleNamespace
 import pytest
 from tuck_in_terrors_sim.catalog import Catalog
-from tuck_in_terrors_sim.engine import Game
 from tuck_in_terrors_sim.experiments import ExperimentStore,paired_comparison
 from tuck_in_terrors_sim.inspection import inspect_replay,first_divergence,inspect_experiment
 from tuck_in_terrors_sim.play import PlayStore,PlayError

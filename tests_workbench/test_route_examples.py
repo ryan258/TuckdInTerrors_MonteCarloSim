@@ -6,7 +6,6 @@ cases remain explicit supplementary evidence, not additional ordinary games.
 """
 import pytest
 from fixture_catalogs import legacy_loop_catalog
-from tuck_in_terrors_sim.catalog import Catalog
 from tuck_in_terrors_sim.engine import Game
 from tuck_in_terrors_sim.play import PlayStore
 from test_card_examples import Table,put,cast,ability,start

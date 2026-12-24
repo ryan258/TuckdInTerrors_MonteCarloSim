@@ -1,6 +1,5 @@
 # tests/game_elements/test_objective.py
 # Unit tests for objective.py
-import pytest
 from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard, ObjectiveLogicComponent
 
 # Example Objective Data (similar to what would be in objectives.json)

@@ -2,16 +2,16 @@
 # Unit tests for effect_engine.py
 
 import pytest
-from typing import Tuple, List, Dict, Any, Optional
-from unittest.mock import MagicMock, call 
+from typing import Dict, Any
+from unittest.mock import MagicMock 
 
 # Game logic & elements
 from tuck_in_terrors_sim.game_logic.game_state import GameState, PlayerState
 from tuck_in_terrors_sim.game_logic.effect_engine import EffectEngine
-from tuck_in_terrors_sim.game_elements.card import Card, Effect, EffectAction, Toy, Spell, CardInstance, Cost 
+from tuck_in_terrors_sim.game_elements.card import Card, Effect, EffectAction, Toy, Spell, CardInstance 
 from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard
 from tuck_in_terrors_sim.game_elements.enums import (
-    EffectConditionType, EffectActionType, CardType, Zone, EffectTriggerType, PlayerChoiceType, ResourceType
+    EffectConditionType, EffectActionType, CardType, Zone, EffectTriggerType, PlayerChoiceType
 )
 from tuck_in_terrors_sim.ai.ai_profiles.random_ai import RandomAI 
 from tuck_in_terrors_sim.game_logic.game_setup import DEFAULT_PLAYER_ID

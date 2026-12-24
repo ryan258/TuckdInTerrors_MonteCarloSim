@@ -1,14 +1,12 @@
 # tests/ai/test_random_ai.py
 import pytest
 from unittest.mock import MagicMock
-from typing import List, Dict, Any, Optional
 
 from tuck_in_terrors_sim.ai.ai_profiles.random_ai import RandomAI
 from tuck_in_terrors_sim.models.game_action_model import GameAction
 from tuck_in_terrors_sim.game_logic.game_state import GameState, PlayerState
-from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard
-from tuck_in_terrors_sim.game_elements.card import CardInstance, Card, Toy # For mock card def
-from tuck_in_terrors_sim.game_elements.enums import PlayerChoiceType, Zone, CardType # Added CardType
+from tuck_in_terrors_sim.game_elements.card import CardInstance # For mock card def
+from tuck_in_terrors_sim.game_elements.enums import PlayerChoiceType, Zone # Added CardType
 from tuck_in_terrors_sim.game_logic.game_setup import DEFAULT_PLAYER_ID
 
 

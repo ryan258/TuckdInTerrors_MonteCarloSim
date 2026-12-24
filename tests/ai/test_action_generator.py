@@ -5,7 +5,7 @@ import pytest
 from typing import List, Dict, Any, Optional
 
 # Game elements
-from tuck_in_terrors_sim.game_elements.card import Card, Toy, Spell, Ritual, Effect, EffectAction, CardInstance
+from tuck_in_terrors_sim.game_elements.card import Card, Toy, Spell, Effect, EffectAction, CardInstance
 from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard
 from tuck_in_terrors_sim.game_elements.enums import CardType, EffectTriggerType, Zone, EffectActionType
 from tuck_in_terrors_sim.game_logic.game_state import GameState, PlayerState

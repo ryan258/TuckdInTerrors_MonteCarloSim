@@ -1,6 +1,6 @@
 import copy
 import pytest
-from tuck_in_terrors_sim.catalog import Catalog, ACTIONS
+from tuck_in_terrors_sim.catalog import Catalog
 from tuck_in_terrors_sim.engine import Game, Action
 
 @pytest.fixture

@@ -1,13 +1,12 @@
 # tests/game_logic/test_action_resolver.py
 
 import pytest
-from unittest.mock import MagicMock, patch
-from typing import Dict, List, Optional, Any, Tuple # Added Dict here
+from unittest.mock import MagicMock
+from typing import Dict # Added Dict here
 
-from tuck_in_terrors_sim.game_elements.data_loaders import GameData # <<< ADD THIS LINE
 
 # Game elements
-from tuck_in_terrors_sim.game_elements.card import Card, Toy, Spell, Ritual, Effect, EffectAction, CardInstance
+from tuck_in_terrors_sim.game_elements.card import Card, Effect, EffectAction, CardInstance
 from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard
 from tuck_in_terrors_sim.game_elements.enums import CardType, EffectTriggerType, Zone, EffectActionType
 # Game logic

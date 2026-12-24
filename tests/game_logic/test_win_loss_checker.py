@@ -1,18 +1,15 @@
 # tests/game_logic/test_win_loss_checker.py
 import pytest
-from typing import Tuple, Dict, Any, List 
+from typing import Tuple 
 
-from tuck_in_terrors_sim.game_logic.game_state import GameState, PlayerState
+from tuck_in_terrors_sim.game_logic.game_state import GameState
 from tuck_in_terrors_sim.game_logic.win_loss_checker import WinLossChecker
-from tuck_in_terrors_sim.game_elements.objective import ObjectiveCard, ObjectiveLogicComponent
+from tuck_in_terrors_sim.game_elements.objective import ObjectiveLogicComponent
 from tuck_in_terrors_sim.game_elements.data_loaders import GameData 
-from tuck_in_terrors_sim.game_elements.card import Card, CardInstance, Toy 
-from tuck_in_terrors_sim.game_elements.enums import Zone, CardType, CardSubType 
 from tuck_in_terrors_sim.game_logic.action_resolver import ActionResolver 
 from tuck_in_terrors_sim.game_logic.effect_engine import EffectEngine 
 from tuck_in_terrors_sim.game_logic.turn_manager import TurnManager 
 from tuck_in_terrors_sim.game_logic.nightmare_creep import NightmareCreepModule
-from tuck_in_terrors_sim.game_logic.game_setup import DEFAULT_PLAYER_ID
 
 
 # Assuming initialized_game_environment is defined in conftest.py and returns 6 items:

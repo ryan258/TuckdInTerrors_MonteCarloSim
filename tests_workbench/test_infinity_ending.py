@@ -4,7 +4,7 @@ import pytest
 from tuck_in_terrors_sim.catalog import Catalog
 from tuck_in_terrors_sim.engine import Game,Action
 from tuck_in_terrors_sim.experiments import summarize
-from test_card_examples import Table,put,cast
+from test_card_examples import Table,put
 
 
 def scripted_infinity(seed,primary=False,answers=None):
