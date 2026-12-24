@@ -4,12 +4,12 @@
 from typing import TYPE_CHECKING, Optional, List, Dict, Any
 
 if TYPE_CHECKING: # To avoid circular imports for type hinting
-    from .game_state import GameState, PlayerState
+    from .game_state import GameState
     from .effect_engine import EffectEngine
     from ..game_elements.objective import ObjectiveLogicComponent
 
 from ..game_elements.card import Effect, EffectAction # Use Effect and EffectAction
-from ..game_elements.enums import EffectTriggerType, EffectActionType # For parsing and defaults
+from ..game_elements.enums import EffectTriggerType # For parsing and defaults
 # Import helper functions from data_loaders to parse components of an Effect
 from ..game_elements.data_loaders import _parse_effect_action, _parse_condition, _parse_cost
 

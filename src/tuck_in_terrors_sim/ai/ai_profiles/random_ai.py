@@ -3,8 +3,6 @@ import random
 from typing import TYPE_CHECKING, List, Dict, Any, Optional
 
 from ..ai_player_base import AIPlayerBase
-from ...game_elements.card import CardInstance # For type hints
-from ...game_logic.game_state import PlayerState # For type hints and accessing player state
 from ...game_elements.enums import Zone, PlayerChoiceType # For make_choice logic
 from ...models.game_action_model import GameAction 
 

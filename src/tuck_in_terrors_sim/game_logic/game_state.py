@@ -162,7 +162,6 @@ class GameState:
 
         if self.current_objective and self.current_objective.primary_win_condition:
             pwc_params = self.current_objective.primary_win_condition.params
-            pwc_type = self.current_objective.primary_win_condition.component_type
             # Example, can be more dynamic based on component_type and params keys
             if "toys_needed" in pwc_params: progress["primary_toys_needed"] = pwc_params["toys_needed"]
             if "spirits_needed" in pwc_params: progress["primary_spirits_needed"] = pwc_params["spirits_needed"]
@@ -229,13 +228,6 @@ class GameState:
                             # For now, aligns with PlayerState.zones storing CardInstance.
                             return card_inst 
         return None
-
-
-    def create_card_instance_from_definition(self, card_def: Card, owner_id: int, initial_zone: Zone = Zone.SET_ASIDE) -> CardInstance:
-        instance = CardInstance(definition=card_def, owner_id=owner_id, current_zone=initial_zone)
-        # Log creation or handle adding to a temporary "limbo" zone if not immediately placed
-        self.add_log_entry(f"Created instance {instance.instance_id} for {card_def.name} for player {owner_id} in zone {initial_zone.name}")
-        return instance
 
     def move_card_zone(self, card_instance: CardInstance, new_zone_type: Zone, target_player_id: Optional[int] = None):
         """Moves a CardInstance to a new zone."""

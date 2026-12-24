@@ -1,6 +1,5 @@
 # src/tuck_in_terrors_sim/ai/ai_profiles/greedy_ai.py
-import random
-from typing import TYPE_CHECKING, List, Dict, Any, Optional
+from typing import TYPE_CHECKING, List, Optional
 
 from .random_ai import RandomAI
 from ...game_elements.card import CardType

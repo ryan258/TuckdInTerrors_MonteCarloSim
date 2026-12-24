@@ -5,7 +5,6 @@ from typing import TYPE_CHECKING, List, Dict, Any, Optional
 if TYPE_CHECKING:
     from ..game_logic.game_state import GameState
     from ..models.game_action_model import GameAction
-    from ..game_elements.card import CardInstance # For type hinting if needed
 
 class AIPlayerBase(ABC):
     def __init__(self, player_id: int, game_config: Optional[Dict[str, Any]] = None):

@@ -346,9 +346,6 @@ class GameData:
         self.cards_by_id: Dict[str, Card] = {card.card_id: card for card in cards}
         self.objectives_by_id: Dict[str, ObjectiveCard] = {obj.objective_id: obj for obj in objectives}
 
-    def get_card_by_id(self, card_id: str) -> Optional[Card]:
-        return self.cards_by_id.get(card_id)
-
     def get_objective_by_id(self, objective_id: str) -> Optional[ObjectiveCard]:
         return self.objectives_by_id.get(objective_id)
 

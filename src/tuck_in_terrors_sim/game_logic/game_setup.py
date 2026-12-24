@@ -2,7 +2,7 @@
 # Logic for initializing GameState based on a chosen Objective
 
 import random
-from typing import List, Dict, Tuple, Optional
+from typing import List, Dict, Optional
 
 from ..game_elements.enums import Zone, CardType, TurnPhase
 from ..game_elements.card import Card, CardInstance
