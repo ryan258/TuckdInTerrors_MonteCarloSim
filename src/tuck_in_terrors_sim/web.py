@@ -5,7 +5,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import json
-import mimetypes
 import threading
 from .catalog import Catalog
 from .experiments import ExperimentStore
