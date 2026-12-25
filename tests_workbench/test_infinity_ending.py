@@ -8,9 +8,8 @@ from test_card_examples import Table,put
 
 
 def scripted_infinity(seed,primary=False,answers=None):
-    from tuck_in_terrors_sim.play import HumanGame,Decisions,NeedDecision,ENGINE_HASH,ADAPTER_HASH
-    from tuck_in_terrors_sim.catalog import RULES_VERSION
-    from test_loop_opening import PublicMenuDecisions
+    from tuck_in_terrors_sim.play import HumanGame,Decisions,NeedDecision
+    from test_loop_opening import PublicMenuDecisions,save_manifest
     class Bookmarks(PublicMenuDecisions):
         def __init__(self):super().__init__();self.bookmarks=[]
         def ask(self,g,*args,**kwargs):
@@ -48,9 +47,7 @@ def scripted_infinity(seed,primary=False,answers=None):
                 return super().ask(g,*args,**kwargs)
     cat=Catalog.load();decisions=Bookmarks();decisions.answers=copy.deepcopy(answers or [])
     game=HumanGame(cat,'OBJ07',seed,decisions);result=game.run()
-    manifest={'schema_version':1,'rules_version':RULES_VERSION,'engine_hash':ENGINE_HASH,'adapter_hash':ADAPTER_HASH,
-              'objective':cat.objective_id('OBJ07'),'seed':seed,'content_hash':cat.hash,
-              'catalog':{'cards':cat.cards,'objectives':cat.objectives}}
+    manifest=save_manifest(cat,'OBJ07',seed)
     bookmarks=[b for b in decisions.bookmarks if b['kind']!='last_stitch' or decisions.answers[b['index']]['answer'] in b['stitch_options']]
     return game,result,{'manifest':manifest,'answers':decisions.answers,'revisions':[],'feedback':''},bookmarks
 

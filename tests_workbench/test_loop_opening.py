@@ -111,12 +111,16 @@ class PublicMenuDecisions(Decisions):
             return super().ask(g,*args,**kwargs)
 
 
+def save_manifest(cat,objective,seed):
+    return {'schema_version':1,'rules_version':RULES_VERSION,'engine_hash':ENGINE_HASH,'adapter_hash':ADAPTER_HASH,
+            'objective':cat.objective_id(objective),'seed':seed,'content_hash':cat.hash,
+            'catalog':{'cards':cat.cards,'objectives':cat.objectives}}
+
+
 def scripted_night(seed,skip_first_turn=False,skip_turn=None):
     cat=Catalog.load();decisions=PublicMenuDecisions(skip_first_turn,skip_turn)
     game=HumanGame(cat,'OBJ04',seed,decisions);result=game.run()
-    manifest={'schema_version':1,'rules_version':RULES_VERSION,'engine_hash':ENGINE_HASH,'adapter_hash':ADAPTER_HASH,
-              'objective':cat.objective_id('OBJ04'),'seed':seed,'content_hash':cat.hash,
-              'catalog':{'cards':cat.cards,'objectives':cat.objectives}}
+    manifest=save_manifest(cat,'OBJ04',seed)
     return game,result,{'manifest':manifest,'answers':decisions.answers,'revisions':[],'feedback':''}
 
 

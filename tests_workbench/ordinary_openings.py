@@ -6,11 +6,11 @@ supplied. These recipes demonstrate particular games, not optimal strategy.
 """
 import copy
 
-from tuck_in_terrors_sim.catalog import Catalog, RULES_VERSION
+from tuck_in_terrors_sim.catalog import Catalog
 from tuck_in_terrors_sim.play import (
-    ADAPTER_HASH, ENGINE_HASH, Decisions, HumanGame, NeedDecision,
+    Decisions, HumanGame, NeedDecision,
 )
-from test_loop_opening import PublicMenuDecisions
+from test_loop_opening import PublicMenuDecisions, save_manifest
 
 
 class OpeningDecisions(PublicMenuDecisions):
@@ -33,13 +33,7 @@ def scripted_opening(objective, seed, answers=None):
     decisions = OpeningDecisions(answers)
     game = HumanGame(catalog, objective, seed, decisions)
     result = game.run()
-    manifest = {
-        'schema_version': 1, 'rules_version': RULES_VERSION,
-        'engine_hash': ENGINE_HASH, 'adapter_hash': ADAPTER_HASH,
-        'objective': catalog.objective_id(objective), 'seed': seed,
-        'content_hash': catalog.hash,
-        'catalog': {'cards': catalog.cards, 'objectives': catalog.objectives},
-    }
+    manifest = save_manifest(catalog, objective, seed)
     export = {'manifest': manifest, 'answers': decisions.answers,
               'revisions': [], 'feedback': ''}
     return game, result, export, decisions.requests

@@ -3,6 +3,7 @@ import copy
 
 from tuck_in_terrors_sim.catalog import Catalog
 from tuck_in_terrors_sim.engine import Game
+from test_threadbare_routing import put
 
 
 def board():
@@ -11,11 +12,6 @@ def board():
     g.turn=g.round=3;g.phase='MAIN';g.mana=6
     g.memory=1;g.spirits=0;g.outcome=None
     return g
-
-
-def put(g,cid,zone):
-    p=next(p for p in g.pieces.values() if p.card_id==cid and p.zone=='DECK')
-    g._raw_move(p,zone);return p
 
 
 def test_reanimation_takes_visible_alternative_win_over_first_memory_increment():

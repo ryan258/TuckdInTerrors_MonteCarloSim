@@ -1,8 +1,9 @@
 """Goal-directed example recipes, separate from permanent simulated players."""
-from tuck_in_terrors_sim.catalog import Catalog, RULES_VERSION
+from tuck_in_terrors_sim.catalog import Catalog
 from tuck_in_terrors_sim.engine import Action
-from tuck_in_terrors_sim.play import ADAPTER_HASH, ENGINE_HASH, Decisions, HumanGame, NeedDecision
+from tuck_in_terrors_sim.play import Decisions, HumanGame, NeedDecision
 from ordinary_openings import OpeningDecisions
+from test_loop_opening import save_manifest
 
 
 class GoalOpeningDecisions(OpeningDecisions):
@@ -69,10 +70,6 @@ def goal_opening(objective, seed):
     decisions = GoalOpeningDecisions()
     game = HumanGame(catalog, objective, seed, decisions)
     result = game.run()
-    manifest = {'schema_version': 1, 'rules_version': RULES_VERSION,
-                'engine_hash': ENGINE_HASH, 'adapter_hash': ADAPTER_HASH,
-                'objective': catalog.objective_id(objective), 'seed': seed,
-                'content_hash': catalog.hash,
-                'catalog': {'cards': catalog.cards, 'objectives': catalog.objectives}}
+    manifest = save_manifest(catalog, objective, seed)
     return game, result, {'manifest': manifest, 'answers': decisions.answers,
                           'revisions': [], 'feedback': ''}, decisions.requests

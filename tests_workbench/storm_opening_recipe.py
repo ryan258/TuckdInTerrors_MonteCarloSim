@@ -1,7 +1,8 @@
 """Storm example with public card retention as well as cast sequencing."""
-from tuck_in_terrors_sim.catalog import Catalog, RULES_VERSION
-from tuck_in_terrors_sim.play import ADAPTER_HASH, ENGINE_HASH, Decisions, HumanGame, NeedDecision
+from tuck_in_terrors_sim.catalog import Catalog
+from tuck_in_terrors_sim.play import Decisions, HumanGame, NeedDecision
 from route_recipes import GoalOpeningDecisions
+from test_loop_opening import save_manifest
 
 
 class StormOpeningDecisions(GoalOpeningDecisions):
@@ -35,10 +36,6 @@ def storm_opening(seed):
     decisions = StormOpeningDecisions()
     game = HumanGame(catalog, 'OBJ02', seed, decisions)
     result = game.run()
-    manifest = {'schema_version': 1, 'rules_version': RULES_VERSION,
-                'engine_hash': ENGINE_HASH, 'adapter_hash': ADAPTER_HASH,
-                'objective': catalog.objective_id('OBJ02'), 'seed': seed,
-                'content_hash': catalog.hash,
-                'catalog': {'cards': catalog.cards, 'objectives': catalog.objectives}}
+    manifest = save_manifest(catalog, 'OBJ02', seed)
     return game, result, {'manifest': manifest, 'answers': decisions.answers,
                           'revisions': [], 'feedback': ''}, decisions.requests

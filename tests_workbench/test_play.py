@@ -11,6 +11,7 @@ from tuck_in_terrors_sim.engine import Game, Action
 from tuck_in_terrors_sim.experiments import ExperimentStore
 from tuck_in_terrors_sim.play import PlayStore, PlayError, HumanGame
 from tuck_in_terrors_sim.web import Handler
+from test_threadbare_routing import put
 
 
 def submit(store, view, answer):
@@ -147,10 +148,6 @@ def state(pick):
     for p in list(g.pieces.values()):g._raw_move(p,'DECK')
     g.turn=g.round=4;g.phase='MAIN';g.mana=10;g.memory=5;g.spirits=0;g.outcome=None
     return g,recorder
-
-
-def put(g,cid,zone):
-    p=next(p for p in g.pieces.values() if p.card_id==cid and p.zone=='DECK');g._raw_move(p,zone);return p
 
 
 def test_browse_reveals_only_authorized_cards_and_lets_player_reorder():
